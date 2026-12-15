@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d0f45">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel Admin · Majlis Makan Malam Kelab Kebajikan IMATEC 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<style>
+  :root { --bg:#0c0520; --bg2:#1d0f45; --gold:#d4a437; --gold-2:#f1d38a; --gold-3:#fff2c4; --ink:#f6f1ff; --ink-2:#c9bfe6; --ink-3:#9488b8; --line:rgba(212,164,55,.35); --card:rgba(255,255,255,.045); }
+  * { box-sizing: border-box; min-width: 0; margin: 0; }
+  body { min-height: 100vh; color: var(--ink); font: 16px/1.5 'Plus Jakarta Sans', system-ui, sans-serif; overflow-x: clip;
+         background: radial-gradient(ellipse at 50% -10%, #3b1d7a 0%, transparent 60%), radial-gradient(ellipse at 50% 120%, #2a1260 0%, transparent 55%), linear-gradient(180deg, var(--bg2), var(--bg)); -webkit-tap-highlight-color: transparent; }
+  body::before { content: ''; position: fixed; inset: 0; pointer-events: none; opacity: .5;
+         background-image: radial-gradient(1.2px 1.2px at 12% 18%, #fff 50%, transparent), radial-gradient(1px 1px at 72% 12%, #fff 50%, transparent), radial-gradient(1.4px 1.4px at 38% 8%, #fde68a 50%, transparent), radial-gradient(1px 1px at 88% 34%, #fff 50%, transparent), radial-gradient(1px 1px at 22% 46%, #fff 50%, transparent), radial-gradient(1.3px 1.3px at 62% 42%, #fde68a 50%, transparent), radial-gradient(1px 1px at 52% 78%, #fff 50%, transparent), radial-gradient(1px 1px at 8% 88%, #fff 50%, transparent); }
+  .band { height: 6px; background: repeating-linear-gradient(90deg, var(--gold) 0 14px, #8a6215 14px 18px); }
+  .wrap { position: relative; max-width: 1120px; margin: 0 auto; padding: 28px clamp(16px, 3vw, 40px) 48px; }
+  header { text-align: center; }
+  .club { font-size: 12px; font-weight: 800; letter-spacing: .18em; color: var(--gold-2); text-transform: uppercase; }
+  h1 { font-family: 'Cinzel', serif; font-weight: 800; font-size: clamp(28px, 4vw, 46px); line-height: 1.1; margin-top: 8px;
+       background: linear-gradient(180deg, var(--gold-3), var(--gold) 70%, #a8781f); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .tag { margin-top: 8px; color: var(--ink-2); font-size: 15px; }
+
+  section { margin-top: 36px; }
+  .sec-h { display: flex; align-items: baseline; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+  .sec-h h2 { font-family: 'Cinzel', serif; font-size: 20px; color: var(--gold-2); letter-spacing: .04em; }
+  .sec-h p { color: var(--ink-3); font-size: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 16px; }
+
+  .card { display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: 16px; background: var(--card); border: 1px solid var(--line);
+          backdrop-filter: blur(4px); transition: border-color .2s, transform .2s, background .2s; }
+  @media (hover: hover) { .card:hover { border-color: var(--gold); background: rgba(255,255,255,.07); transform: translateY(-2px); } }
+  .card-top { display: flex; gap: 14px; align-items: flex-start; }
+  .ico { flex: none; width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-size: 22px;
+         background: linear-gradient(160deg, rgba(241,211,138,.25), rgba(212,164,55,.08)); border: 1px solid var(--line); }
+  .card h3 { font-size: 17px; font-weight: 800; line-height: 1.3; }
+  .file { font: 12px ui-monospace, Consolas, monospace; color: var(--ink-3); margin-top: 2px; }
+  .desc { color: var(--ink-2); font-size: 14px; flex: 1; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn { appearance: none; border: 1px solid var(--line); background: transparent; color: var(--ink); font: 600 13px 'Plus Jakarta Sans', sans-serif;
+         padding: 8px 14px; border-radius: 10px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: background .15s, border-color .15s; }
+  .btn:hover { border-color: var(--gold); background: rgba(212,164,55,.12); }
+  .btn.primary { background: linear-gradient(180deg, var(--gold-2), var(--gold)); color: #241046; border-color: transparent; }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .btn:focus-visible { outline: 2px solid var(--gold-3); outline-offset: 2px; }
+
+  .flow { padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; counter-reset: s; }
+  .flow li { list-style: none; counter-increment: s; padding: 14px 14px 14px 48px; position: relative; border-radius: 12px; background: var(--card); border: 1px solid rgba(212,164,55,.2); font-size: 14px; color: var(--ink-2); }
+  .flow li::before { content: counter(s); position: absolute; left: 14px; top: 13px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;
+                     font: 800 12px 'Plus Jakarta Sans'; color: #241046; background: var(--gold-2); }
+  .flow b { color: var(--ink); display: block; }
+
+  footer { margin-top: 44px; text-align: center; color: var(--ink-3); font-size: 13px; }
+
+  dialog { margin: auto; border: 1px solid var(--line); border-radius: 18px; padding: 24px; background: #1d0f45; color: var(--ink); max-width: 360px; width: calc(100% - 32px); text-align: center; }
+  dialog::backdrop { background: rgba(6,2,18,.75); backdrop-filter: blur(3px); }
+  dialog h3 { font-family: 'Cinzel', serif; color: var(--gold-2); font-size: 18px; }
+  #qrBox { margin: 16px auto; background: #fff; padding: 14px; border-radius: 12px; width: fit-content; }
+  #qrBox img, #qrBox svg { display: block; width: min(240px, 62vw); height: min(240px, 62vw); }
+  #qrUrl { font: 12px ui-monospace, Consolas, monospace; color: var(--ink-2); word-break: break-all; }
+  dialog .actions { justify-content: center; margin-top: 16px; }
+
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; transition: .25s;
+           background: var(--gold-2); color: #241046; font-weight: 700; font-size: 14px; padding: 10px 18px; border-radius: 999px; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  @media (max-width: 600px) {
+    .wrap { padding: 20px 14px 36px; }
+    .club { font-size: 10.5px; letter-spacing: .14em; }
+    .tag { font-size: 14px; }
+    section { margin-top: 28px; }
+    .sec-h { flex-direction: column; align-items: flex-start; gap: 2px; }
+    .sec-h h2 { font-size: 18px; }
+    .grid { gap: 12px; }
+    .card { padding: 16px; }
+    .card .actions .btn { flex: 1 1 0; }
+    .card .actions .primary { flex-basis: 100%; }
+    .btn { white-space: nowrap; }
+    .btn { min-height: 44px; justify-content: center; font-size: 14px; padding: 10px 12px; }
+    .flow { grid-template-columns: 1fr; }
+    dialog { padding: 20px 16px; }
+    dialog .actions { grid-template-columns: 1fr 1fr; }
+    dialog .actions .primary { grid-column: 1 / -1; }
+    .toast { bottom: calc(16px + env(safe-area-inset-bottom)); max-width: calc(100% - 32px); }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="band"></div>
+<div class="wrap">
+  <header>
+    <div class="club">Kelab Kebajikan IMATEC · Panel Admin</div>
+    <h1>Malam Seribu Bulan 2026</h1>
+    <p class="tag">Satu tempat untuk buka, kongsi dan urus semua halaman majlis.</p>
+  </header>
+
+  <section>
+    <div class="sec-h"><h2>Untuk Peserta</h2><p>Pautan atau QR untuk dikongsi kepada staf</p></div>
+    <div class="grid" data-group="peserta"></div>
+  </section>
+
+  <section>
+    <div class="sec-h"><h2>Urusetia</h2><p>Pemantauan semasa majlis</p></div>
+    <div class="grid" data-group="urusetia"></div>
+  </section>
+
+  <section>
+    <div class="sec-h"><h2>Skrin Pentas</h2><p>Buka pada komputer projektor</p></div>
+    <div class="grid" data-group="pentas"></div>
+  </section>
+
+  <section>
+    <div class="sec-h"><h2>Aliran Majlis</h2><p>Turutan cadangan</p></div>
+    <ol class="flow">
+      <li><b>Pendaftaran</b>Staf daftar dan dapat No. pendaftaran &amp; PIN undi.</li>
+      <li><b>Pantau</b>Semak bilangan pendaftar, cari nama &amp; PIN bila perlu.</li>
+      <li><b>Undian</b>Kongsi QR undian; staf pilih Raja &amp; Ratu.</li>
+      <li><b>Keputusan</b>Tutup undian dan dedah pemenang di projektor.</li>
+      <li><b>Cabutan Bertuah</b>Jalankan cabutan hadiah di pentas.</li>
+    </ol>
+  </section>
+
+  <footer>Halaman ini tidak disenaraikan untuk enjin carian. Jangan kongsi pautan halaman admin kepada peserta.</footer>
+</div>
+
+<dialog id="qrDlg" aria-labelledby="qrTitle">
+  <h3 id="qrTitle">Kod QR</h3>
+  <div id="qrBox"></div>
+  <div id="qrUrl"></div>
+  <div class="actions">
+    <button class="btn" id="qrCopy" type="button">Salin pautan</button>
+    <button class="btn" id="qrDownload" type="button">Muat turun</button>
+    <button class="btn primary" type="button" onclick="qrDlg.close()">Tutup</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  // Senarai halaman. Tambah / ubah di sini sahaja bila ada halaman baru.
+  const PAGES = [
+    { group: 'peserta',  file: 'daftar-imatec.html',     icon: '📝', title: 'Pendaftaran',              desc: 'Borang pendaftaran staf untuk majlis makan malam. Peserta dapat No. pendaftaran dan PIN undi.', share: true },
+    { group: 'peserta',  file: 'undi-imatec.html',       icon: '👑', title: 'Undian Raja & Ratu',       desc: 'Peserta masukkan PIN 6 digit, kemudian pilih seorang Raja dan seorang Ratu.', share: true },
+    { group: 'urusetia', file: 'monitor-imatec.html',    icon: '📊', title: 'Pemantauan Pendaftaran & PIN', desc: 'Bilangan yang sudah daftar dan mengundi, pecahan mengikut pejabat, dan carian nama untuk No. pendaftaran serta PIN.' },
+    { group: 'pentas',   file: 'keputusan-imatec.html',  icon: '🏆', title: 'Keputusan Raja & Ratu',    desc: 'Undi masuk dipaparkan secara langsung; dedah pemenang dengan kiraan undur. Ada suis buka/tutup undian dan penentu seri.' },
+    { group: 'pentas',   file: 'luckydraw-imatec.html',  icon: '🎁', title: 'Cabutan Bertuah',          desc: 'Skrin cabutan bertuah untuk pentas: Seribu Satu Malam, Seribu Satu Penghargaan.' },
+  ];
+
+  const urlOf = f => { try { return new URL(f, location.href).href; } catch { const a = document.createElement('a'); a.href = f; return a.href || f; } };
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+
+  for (const p of PAGES) {
+    const el = document.createElement('article');
+    el.className = 'card';
+    el.innerHTML = `
+      <div class="card-top">
+        <div class="ico" aria-hidden="true">${p.icon}</div>
+        <div><h3>${esc(p.title)}</h3><div class="file">${esc(p.file)}</div></div>
+      </div>
+      <p class="desc">${esc(p.desc)}</p>
+      <div class="actions">
+        <a class="btn primary" href="${esc(p.file)}" target="_blank" rel="noopener">Buka ↗</a>
+        <button class="btn" type="button" data-copy="${esc(p.file)}">Salin pautan</button>
+        ${p.share ? `<button class="btn" type="button" data-qr="${esc(p.file)}" data-title="${esc(p.title)}">Kod QR</button>` : ''}
+      </div>`;
+    document.querySelector(`[data-group="${p.group}"]`).appendChild(el);
+  }
+
+  const toast = msg => { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 1800); };
+  async function copy(text) {
+    try { await navigator.clipboard.writeText(text); }
+    catch { const a = document.createElement('textarea'); a.value = text; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); }
+    toast('Pautan disalin');
+  }
+
+  const qrDlg = document.getElementById('qrDlg');
+  let qrCurrent = null;
+  function showQR(file, title) {
+    const url = urlOf(file);
+    qrCurrent = { url, title };
+    document.getElementById('qrTitle').textContent = title;
+    document.getElementById('qrUrl').textContent = url;
+    const box = document.getElementById('qrBox');
+    if (typeof qrcode === 'function') {
+      const q = qrcode(0, 'M'); q.addData(url); q.make();
+      box.innerHTML = q.createSvgTag({ cellSize: 8, margin: 0, scalable: true });
+    } else {
+      box.textContent = 'QR tidak dapat dimuatkan (tiada internet?).';
+    }
+    qrDlg.showModal();
+  }
+
+  document.addEventListener('click', e => {
+    const c = e.target.closest('[data-copy]'); if (c) return copy(urlOf(c.dataset.copy));
+    const q = e.target.closest('[data-qr]');   if (q) return showQR(q.dataset.qr, q.dataset.title);
+  });
+  document.getElementById('qrCopy').onclick = () => qrCurrent && copy(qrCurrent.url);
+  document.getElementById('qrDownload').onclick = () => {
+    const svg = document.querySelector('#qrBox svg'); if (!svg) return;
+    const img = new Image(), size = 800, pad = 60;
+    img.onload = () => {
+      const cv = document.createElement('canvas'); cv.width = cv.height = size + pad * 2;
+      const ctx = cv.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.drawImage(img, pad, pad, size, size);
+      const a = document.createElement('a'); a.download = 'QR-' + qrCurrent.title.replace(/[^\w]+/g, '-') + '.png'; a.href = cv.toDataURL('image/png'); a.click();
+    };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svg));
+  };
+</script>
+</body>
+</html>
