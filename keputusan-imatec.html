@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Keputusan Raja &amp; Ratu · Malam Seribu Bulan</title>
+<title>Keputusan Raja &amp; Ratu · Seribu Satu Malam, Seribu Satu Penghargaan</title>
 <meta name="claude:search" content="Skrin projektor untuk mengumumkan Raja dan Ratu majlis makan malam bertema malam Arab. Bilangan undi masuk dipaparkan secara langsung, keputusan disembunyikan sehingga urusetia menekan butang dedah dengan kiraan undur. Ada suis buka dan tutup undian serta penentu seri.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -52,7 +52,7 @@
 
 
   <header>
-    <div class="club">KELAB KEBAJIKAN IMATEC · MALAM SERIBU BULAN</div>
+    <div class="club">KELAB KEBAJIKAN IMATEC · MAJLIS MAKAN MALAM 2026</div>
     <h1>Raja &amp; Ratu</h1>
     <div class="tag">✦ SERIBU SATU MALAM, SERIBU SATU PENGHARGAAN ✦</div>
   </header>
@@ -72,7 +72,7 @@
   </style>
   <section class="live" aria-live="polite">
     <span class="dot" id="dot"></span>
-    <div class="live-main"><b id="n-undi">0</b> <span>undi diterima daripada <b id="n-daftar" style="font-size:16px;color:var(--gold-2)">0</b> peserta</span>
+    <div class="live-main"><b id="n-undi">0</b> <span>telah mengundi daripada <b id="n-daftar" style="font-size:16px;color:var(--gold-2)">0</b> peserta <span id="n-pil" style="font-size:12px;color:var(--ink-3)">· 2 Raja + 2 Ratu setiap pengundi</span></span>
       <div class="bar"><i id="bar"></i></div></div>
     <span class="state" id="state">MEMUATKAN</span>
   </section>
@@ -117,12 +117,12 @@
   </style>
   <section class="stage">
     <article class="col" id="col-raja">
-      <h2><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z"/></svg>Raja Malam Seribu Bulan</h2>
+      <h2><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z"/></svg>Raja<br><small style="font-size:.55em;letter-spacing:.04em">Seribu Satu Malam, Seribu Satu Penghargaan</small></h2>
       <div class="reveal-area" id="area-raja"><div class="mystery">?</div></div>
       <div class="actions"><button class="gold" id="btn-raja">Dedah Raja</button></div>
     </article>
     <article class="col" id="col-ratu">
-      <h2><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5L12 14.5 7.5 16.8l.9-5L4.8 8.3l5-.7L12 3z"/><path d="M6 19h12v2H6z"/></svg>Ratu Malam Seribu Bulan</h2>
+      <h2><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5L12 14.5 7.5 16.8l.9-5L4.8 8.3l5-.7L12 3z"/><path d="M6 19h12v2H6z"/></svg>Ratu<br><small style="font-size:.55em;letter-spacing:.04em">Seribu Satu Malam, Seribu Satu Penghargaan</small></h2>
       <div class="reveal-area" id="area-ratu"><div class="mystery">?</div></div>
       <div class="actions"><button class="gold" id="btn-ratu">Dedah Ratu</button></div>
     </article>
@@ -218,6 +218,7 @@
     const on = data.status === 'BUKA';
     $('n-undi').textContent = data.undi;
     $('n-daftar').textContent = data.berdaftar;
+    if (data.pilihan) $('n-pil').textContent = `· ${data.pilihan} Raja + ${data.pilihan} Ratu setiap pengundi`;
     $('bar').style.width = (data.berdaftar ? Math.min(100, data.undi / data.berdaftar * 100) : 0) + '%';
     $('dot').classList.toggle('on', on);
     $('state').classList.toggle('on', on);
@@ -235,7 +236,7 @@
 
   function renderWinner(k, animate) {
     const area = $('area-' + k), list = data[k] || [], lead = leaders(k);
-    const label = k === 'raja' ? 'RAJA MALAM SERIBU BULAN' : 'RATU MALAM SERIBU BULAN';
+    const label = k === 'raja' ? 'RAJA' : 'RATU';
     let html;
     if (!lead.length) html = `<div class="winner"><div class="lbl">TIADA UNDI</div><div class="nm" style="font-size:24px">Belum ada undian diterima</div></div>`;
     else if (lead.length === 1 || tieWinner[k]) {
