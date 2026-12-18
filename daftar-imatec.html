@@ -254,10 +254,11 @@
       <div class="pinbox" id="s-pinbox" hidden>
         <span class="pin-label">PIN Undi Raja &amp; Ratu</span>
         <div class="pin" id="s-pin"></div>
-        <span class="pin-note">📸 Sila <b>tangkap skrin</b> sekarang. PIN ini diperlukan untuk mengundi Raja &amp; Ratu Malam Seribu Bulan dan hanya boleh digunakan sekali. Jangan kongsi PIN anda.</span>
+        <span class="pin-note">📸 Sila <b>tangkap skrin</b> sekarang. PIN ini diperlukan untuk mengundi Raja &amp; Ratu Seribu Satu Malam, Seribu Satu Penghargaan dan hanya boleh digunakan sekali. Jangan kongsi PIN anda.</span>
       </div>
       <p class="note">Terima kasih kerana hadir. Nama anda telah dimasukkan ke dalam senarai kehadiran. Selamat menikmati malam penghargaan ini!</p>
-      <button class="btn btn-ghost" type="button" id="again">Daftar nama lain</button>
+      <button class="btn" type="button" id="snap"><span class="spinner"></span><span id="snap-txt">📸 Simpan Gambar PIN</span></button>
+      <p class="hint" id="snap-hint" style="text-align:center">Gambar kad pendaftaran dan PIN akan disimpan ke telefon anda.</p>
     </section>
   </main>
 
@@ -433,18 +434,94 @@
     $('s-masa').textContent = out.masa ? 'Didaftarkan pada ' + out.masa : '';
     $('s-pinbox').hidden = !out.pin;
     $('s-pin').textContent = out.pin ? String(out.pin).replace(/^(\d{3})(\d{3})$/, '$1 $2') : '';
+    lastOut = out;
     $('form').style.display = 'none';
     $('success').classList.add('show');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  $('again').addEventListener('click', () => {
-    $('form').reset();
-    clearPick(false);
-    $('success').classList.remove('show');
-    $('form').style.display = '';
-    hideAlert();
-    loadStaff(); // senarai terkini (termasuk yang baru mendaftar di telefon lain)
+  // ---------- Simpan gambar kad PIN (gantian tangkap skrin) ----------
+  let lastOut = null;
+  function wrap(ctx, text, maxW) {
+    const words = String(text).split(' '), lines = [];
+    let line = '';
+    words.forEach(w => { const t = line ? line + ' ' + w : w; if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; });
+    if (line) lines.push(line);
+    return lines;
+  }
+  async function makeCard(out) {
+    try { await document.fonts.ready; } catch (e) {}
+    const W = 1080, H = 1440, c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    const x = c.getContext('2d');
+    // latar
+    const bg = x.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#2a1658'); bg.addColorStop(.45, '#170b36'); bg.addColorStop(1, '#0c0520');
+    x.fillStyle = bg; x.fillRect(0, 0, W, H);
+    const glow = x.createRadialGradient(W / 2, 0, 0, W / 2, 0, 700);
+    glow.addColorStop(0, 'rgba(212,164,55,.28)'); glow.addColorStop(1, 'rgba(212,164,55,0)');
+    x.fillStyle = glow; x.fillRect(0, 0, W, 700);
+    for (let i = 0; i < 70; i++) { x.fillStyle = `rgba(255,240,200,${.25 + Math.random() * .6})`; x.beginPath(); x.arc(Math.random() * W, Math.random() * H, Math.random() * 2 + .6, 0, 7); x.fill(); }
+    x.fillStyle = '#d4a437'; x.fillRect(0, 0, W, 14); x.fillRect(0, H - 14, W, 14);
+    x.strokeStyle = 'rgba(212,164,55,.45)'; x.lineWidth = 3; x.strokeRect(40, 50, W - 80, H - 100);
+    x.textAlign = 'center';
+    // logo
+    const img = document.querySelector('.logo img');
+    let y = 110;
+    if (img && img.complete && img.naturalWidth) {
+      const r = 95;
+      x.save(); x.beginPath(); x.arc(W / 2, y + r, r + 8, 0, 7); x.fillStyle = '#d4a437'; x.fill();
+      x.beginPath(); x.arc(W / 2, y + r, r, 0, 7); x.fillStyle = '#fff'; x.fill(); x.clip();
+      x.drawImage(img, W / 2 - r, y, r * 2, r * 2); x.restore();
+      y += r * 2 + 70;
+    }
+    x.fillStyle = '#f1d38a'; x.font = "800 30px 'Plus Jakarta Sans', sans-serif"; x.fillText('KELAB KEBAJIKAN IMATEC', W / 2, y); y += 70;
+    x.fillStyle = '#fff2c4'; x.font = "700 58px Cinzel, serif"; x.fillText('Majlis Makan Malam 2026', W / 2, y); y += 52;
+    x.fillStyle = '#f1d38a'; x.font = "700 26px Cinzel, serif"; x.fillText('SERIBU SATU MALAM, SERIBU SATU PENGHARGAAN', W / 2, y); y += 90;
+    x.fillStyle = '#34d399'; x.font = "800 36px 'Plus Jakarta Sans', sans-serif"; x.fillText('✓  PENDAFTARAN BERJAYA', W / 2, y); y += 80;
+    if (out.panggilan) { x.fillStyle = '#f1d38a'; x.font = "700 38px 'Plus Jakarta Sans', sans-serif"; x.fillText('Selamat datang, ' + out.panggilan + '!', W / 2, y); y += 70; }
+    x.fillStyle = '#fff2c4'; x.font = "700 48px Cinzel, serif";
+    wrap(x, out.nama, W - 200).forEach(l => { x.fillText(l, W / 2, y); y += 60; });
+    x.fillStyle = '#c9bfe6'; x.font = "500 30px 'Plus Jakarta Sans', sans-serif";
+    wrap(x, out.pejabat || '', W - 200).forEach(l => { x.fillText(l, W / 2, y); y += 42; });
+    y += 30;
+    x.fillStyle = '#c9bfe6'; x.font = "600 32px 'Plus Jakarta Sans', sans-serif";
+    x.fillText('No. Pendaftaran', W / 2 - 60, y);
+    x.fillStyle = '#f1d38a'; x.font = "700 46px Cinzel, serif"; x.textAlign = 'left';
+    x.fillText(String(out.no).padStart(3, '0'), W / 2 + 70, y + 2); x.textAlign = 'center';
+    y += 60;
+    if (out.pin) {
+      const bx = 130, bw = W - 260, bh = 290;
+      x.fillStyle = 'rgba(212,164,55,.10)'; x.fillRect(bx, y, bw, bh);
+      x.setLineDash([14, 10]); x.strokeStyle = '#d4a437'; x.lineWidth = 4; x.strokeRect(bx, y, bw, bh); x.setLineDash([]);
+      x.fillStyle = '#d4a437'; x.font = "800 30px 'Plus Jakarta Sans', sans-serif"; x.fillText('PIN UNDI RAJA & RATU', W / 2, y + 62);
+      x.fillStyle = '#fff2c4'; x.font = "800 118px Cinzel, serif"; x.shadowColor = 'rgba(212,164,55,.6)'; x.shadowBlur = 30;
+      x.fillText(String(out.pin).replace(/^(\d{3})(\d{3})$/, '$1 $2'), W / 2, y + 190); x.shadowBlur = 0;
+      x.fillStyle = '#c9bfe6'; x.font = "600 26px 'Plus Jakarta Sans', sans-serif"; x.fillText('Sekali guna · Jangan kongsi PIN ini', W / 2, y + 250);
+      y += bh + 50;
+    }
+    if (out.masa) { x.fillStyle = '#9488b8'; x.font = "500 26px 'Plus Jakarta Sans', sans-serif"; x.fillText('Didaftarkan pada ' + out.masa, W / 2, y); }
+    return new Promise(r => c.toBlob(r, 'image/png'));
+  }
+  $('snap').addEventListener('click', async () => {
+    if (!lastOut) return;
+    const btn = $('snap'); btn.disabled = true; btn.classList.add('loading');
+    try {
+      const blob = await makeCard(lastOut);
+      const name = `PIN-Undi-IMATEC-${String(lastOut.no).padStart(3, '0')}.png`;
+      const file = new File([blob], name, { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file], title: 'PIN Undi IMATEC' }); $('snap-hint').textContent = 'Pilih "Simpan Imej" / "Save Image" untuk simpan ke galeri.'; return; }
+        catch (e) { if (e.name === 'AbortError') return; }
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+      $('snap-hint').textContent = 'Gambar telah dimuat turun. Semak folder Muat Turun / galeri anda.';
+    } catch (err) {
+      $('snap-hint').textContent = 'Tidak dapat menyimpan gambar. Sila tangkap skrin secara manual.';
+    } finally { btn.disabled = false; btn.classList.remove('loading'); }
   });
 
   loadStaff();
