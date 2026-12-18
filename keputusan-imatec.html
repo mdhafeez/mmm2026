@@ -119,12 +119,12 @@
     <article class="col" id="col-raja">
       <h2><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z"/></svg>Raja<br><small style="font-size:.55em;letter-spacing:.04em">Seribu Satu Malam, Seribu Satu Penghargaan</small></h2>
       <div class="reveal-area" id="area-raja"><div class="mystery">?</div></div>
-      <div class="actions"><button class="gold" id="btn-raja">Dedah Raja</button></div>
+      <div class="actions"><button class="gold" id="btn-raja">Lihat Raja</button></div>
     </article>
     <article class="col" id="col-ratu">
       <h2><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5L12 14.5 7.5 16.8l.9-5L4.8 8.3l5-.7L12 3z"/><path d="M6 19h12v2H6z"/></svg>Ratu<br><small style="font-size:.55em;letter-spacing:.04em">Seribu Satu Malam, Seribu Satu Penghargaan</small></h2>
       <div class="reveal-area" id="area-ratu"><div class="mystery">?</div></div>
-      <div class="actions"><button class="gold" id="btn-ratu">Dedah Ratu</button></div>
+      <div class="actions"><button class="gold" id="btn-ratu">Lihat Ratu</button></div>
     </article>
   </section>
 
@@ -254,7 +254,7 @@
       html += `<div class="top3">${list.slice(0, 3).map((x, i) => `<div class="row3"><em>${i + 1}</em><span class="t">${esc(x.n)}</span><b>${x.v}</b><span class="w"><i style="width:${x.v / max * 100}%"></i></span></div>`).join('')}</div>`;
     }
     area.innerHTML = `<div>${html}</div>`;
-    $('btn-' + k).textContent = 'Sudah Didedah';
+    $('btn-' + k).textContent = k === 'raja' ? 'Raja Malam Ini' : 'Ratu Malam Ini';
     $('btn-' + k).disabled = true;
   }
 
@@ -307,7 +307,7 @@
       revealed[k] = false; tieWinner[k] = null;
       $('area-' + k).innerHTML = '<div class="mystery">?</div>';
       $('btn-' + k).disabled = false;
-      $('btn-' + k).textContent = k === 'raja' ? 'Dedah Raja' : 'Dedah Ratu';
+      $('btn-' + k).textContent = k === 'raja' ? 'Lihat Raja' : 'Lihat Ratu';
     });
   });
 
