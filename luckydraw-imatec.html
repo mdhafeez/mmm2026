@@ -1043,6 +1043,7 @@
         let selectedPrizeCategory = DEFAULT_CATEGORIES[0].name;
         let editingCategory = null; // nama kategori yang sedang disunting
         let isDrawing = false;
+        let drawPoolSize = 0;   // bilangan nama layak dicabut ketika cabutan bermula (untuk nombor pemenang menurun)
         let isMuted = false;
         let isPresenterMode = false;
         let pendingConfirmAction = null;
@@ -1801,6 +1802,7 @@
             btnDraw.disabled = true;
             btnText.textContent = t.drawingBtn;
 
+            drawPoolSize = pool.length;
             const chosenWinners = getRandomWinners(pool, drawCount);
             const grid = document.getElementById('slots-grid');
             const boxStage = document.getElementById('mystery-box-stage');
@@ -1979,7 +1981,7 @@
                     : drawCount > 1
                         ? 'slot-card winner-highlight rounded-xl p-3 min-h-[78px]'
                         : 'slot-card winner-highlight rounded-2xl p-6 min-h-[185px]';
-                const tagCls = `${isLargeDraw ? 'text-[9px] tracking-wide' : 'text-[10px] tracking-widest'} font-extrabold uppercase text-amber-600 dark:text-amber-300 mb-1 flex items-center gap-1`;
+                const tagCls = `${isLargeDraw ? 'text-[11px] sm:text-xs tracking-wide' : drawCount > 1 ? 'text-xs sm:text-sm tracking-widest' : 'text-sm sm:text-lg tracking-widest'} font-extrabold uppercase text-amber-600 dark:text-amber-300 mb-1 flex items-center gap-1`;
                 const nameCls = `font-display ${isLargeDraw ? 'text-xs sm:text-sm' : drawCount > 1 ? 'text-base sm:text-lg' : 'text-3xl sm:text-5xl'} font-extrabold text-blue-950 dark:text-white tracking-wide break-words w-full px-1 leading-tight`;
                 const fullCls = `font-display ${isLargeDraw ? 'text-[11px] sm:text-xs' : drawCount > 1 ? 'text-sm sm:text-base' : 'text-2xl sm:text-4xl'} font-extrabold text-blue-950 dark:text-white tracking-wide break-words w-full px-1 leading-tight`;
                 const hintCls = `flip-hint ${isLargeDraw ? 'text-[8px]' : 'text-[10px]'} font-semibold text-amber-700/80 dark:text-amber-200/70 mt-1`;
@@ -1990,7 +1992,7 @@
                 card.innerHTML = `
                     <div class="flip-inner">
                         <div class="flip-face flip-front"><div class="flip-body ${faceCls}">
-                            <span class="${tagCls}"><i class="fa-solid fa-star mr-1"></i> ${t.winnerTag} #${existing + idx + 1}</span>
+                            <span class="${tagCls}"><i class="fa-solid fa-star mr-1"></i> ${t.winnerTag} #${Math.max(1, drawPoolSize - idx)}</span>
                             <div class="${nameCls}">${escapeHTML(winnerName)}</div>
                             ${canFlip ? `<span class="${hintCls}"><i class="fa-solid fa-rotate mr-1"></i>${isLargeDraw ? 'Klik' : 'Klik untuk nama penuh'}</span>` : ''}
                         </div></div>
