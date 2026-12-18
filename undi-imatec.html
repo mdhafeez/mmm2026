@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0c0520">
 <title>Undian Raja &amp; Ratu · Seribu Satu Malam, Seribu Satu Penghargaan · Kelab IMATEC</title>
-<meta name="claude:search" content="Borang undian mudah alih untuk memilih Raja dan Ratu majlis makan malam bertema malam Arab. Peserta masukkan PIN 6 digit, kemudian pilih seorang Raja dan seorang Ratu daripada senarai calon. Rupa ungu malam dengan tanglung emas.">
+<meta name="claude:search" content="Borang undian mudah alih untuk memilih Raja dan Ratu majlis makan malam bertema malam Arab. Peserta masukkan PIN 6 digit, kemudian pilih dua Raja dan dua Ratu daripada senarai calon. Rupa ungu malam dengan tanglung emas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -183,6 +183,19 @@
   .closed { text-align: center; padding: 8px 2px; }
   .closed .moon { font-size: 44px; line-height: 1; }
   .closed p { margin-top: 10px; font-size: 13px; color: var(--ink-2); line-height: 1.55; }
+  .crown .cnt { margin-left: auto; flex-shrink: 0; font: 800 11.5px 'Plus Jakarta Sans', sans-serif; letter-spacing: .04em; padding: 4px 10px; border-radius: 999px;
+                border: 1px solid var(--line); color: var(--ink-2); }
+  .crown .cnt.full { color: #22113f; background: var(--gold-2); border-color: var(--gold-2); }
+  .crown .cnt.bump { animation: bump .45s ease; }
+  @keyframes bump { 30% { transform: scale(1.18); background: rgba(248,113,113,.35); } }
+  .picks { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 6px 6px 6px 10px; border-radius: 999px; border: 1px solid var(--gold);
+          background: rgba(212,164,55,.14); color: var(--gold-3); font: 700 12.5px 'Plus Jakarta Sans', sans-serif; }
+  .chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .chip button { flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%; border: 0; cursor: pointer; background: rgba(255,255,255,.12); color: var(--gold-2); font: 800 13px/1 sans-serif; }
+  .name-opt.locked { opacity: .45; }
+  .sum-row ol { margin: 4px 0 0 18px; padding: 0; }
+  .sum-row li { font-size: 15.5px; font-weight: 700; color: var(--gold-3); line-height: 1.4; }
 </style>
 </head>
 <body>
@@ -239,19 +252,21 @@
       <p class="hello" id="hello"></p>
 
       <div class="field" id="f-raja">
-        <div class="crown"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z"/></svg>Raja Seribu Satu Malam, Seribu Satu Penghargaan</div>
+        <div class="crown"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z"/></svg><span>Raja Seribu Satu Malam, Seribu Satu Penghargaan</span><span class="cnt" id="n-raja">0/2</span></div>
+        <div class="picks" id="k-raja"></div>
         <div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
           <input type="text" id="q-raja" class="nick" autocomplete="off" placeholder="Cari nama calon Raja"></div>
         <div class="name-results cand-list" id="l-raja" role="listbox" aria-label="Calon Raja"></div>
-        <p class="error-text">Sila pilih seorang Raja.</p>
+        <p class="error-text" id="e-raja">Sila pilih 2 Raja.</p>
       </div>
 
       <div class="field" id="f-ratu">
-        <div class="crown"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5L12 14.5 7.5 16.8l.9-5L4.8 8.3l5-.7L12 3z"/><path d="M6 19h12v2H6z"/></svg>Ratu Seribu Satu Malam, Seribu Satu Penghargaan</div>
+        <div class="crown"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5L12 14.5 7.5 16.8l.9-5L4.8 8.3l5-.7L12 3z"/><path d="M6 19h12v2H6z"/></svg><span>Ratu Seribu Satu Malam, Seribu Satu Penghargaan</span><span class="cnt" id="n-ratu">0/2</span></div>
+        <div class="picks" id="k-ratu"></div>
         <div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
           <input type="text" id="q-ratu" class="nick" autocomplete="off" placeholder="Cari nama calon Ratu"></div>
         <div class="name-results cand-list" id="l-ratu" role="listbox" aria-label="Calon Ratu"></div>
-        <p class="error-text">Sila pilih seorang Ratu.</p>
+        <p class="error-text" id="e-ratu">Sila pilih 2 Ratu.</p>
       </div>
 
       <button class="btn" type="submit">Semak Undian</button>
@@ -263,8 +278,8 @@
       <h2>Sahkan Undian Anda</h2>
       <p class="sub">Undian tidak boleh diubah selepas dihantar.</p>
       <div class="summary">
-        <div class="sum-row"><span>👑 Raja</span><b id="c-raja"></b></div>
-        <div class="sum-row"><span>👸 Ratu</span><b id="c-ratu"></b></div>
+        <div class="sum-row"><span>👑 Raja</span><ol id="c-raja"></ol></div>
+        <div class="sum-row"><span>👸 Ratu</span><ol id="c-ratu"></ol></div>
       </div>
       <div class="btn-row">
         <button class="btn btn-ghost" type="button" id="back">Ubah</button>
@@ -280,8 +295,8 @@
         <h2>Undian Diterima</h2>
         <div class="greet" id="d-greet"></div>
         <div class="summary" style="margin-top:14px;text-align:left">
-          <div class="sum-row"><span>👑 Raja</span><b id="d-raja"></b></div>
-          <div class="sum-row"><span>👸 Ratu</span><b id="d-ratu"></b></div>
+          <div class="sum-row"><span>👑 Raja</span><ol id="d-raja"></ol></div>
+          <div class="sum-row"><span>👸 Ratu</span><ol id="d-ratu"></ol></div>
         </div>
         <p class="note">Terima kasih! Pemenang akan diumumkan di pentas. Selamat menikmati Seribu Satu Malam, Seribu Satu Penghargaan.</p>
       </div>
@@ -298,8 +313,12 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9@' ]+/g, ' ').replace(/\s+/g, ' ').trim();
 
+  const MAX = 2;   // bilangan pilihan bagi setiap kategori (mesti sama dengan PILIHAN_UNDI dalam Code.gs)
   let cands = { raja: [], ratu: [] };
-  const pick = { raja: '', ratu: '' };
+  const pick = { raja: [], ratu: [] };
+  const need = kind => Math.min(MAX, cands[kind].length);
+  const label = kind => kind === 'raja' ? 'Raja' : 'Ratu';
+  const fillList = (id, arr) => { $(id).innerHTML = arr.map(n => `<li>${esc(n)}</li>`).join(''); };
   let pin = '', voter = null, pollTimer = null;
 
   function show(id) {
@@ -362,7 +381,8 @@
       const out = await call({ action: 'checkPin', pin: d });
       if (out.success) {
         pin = d; voter = out;
-        $('hello').innerHTML = `Hai <b>${esc(out.panggilan || out.nama)}</b>! Pilih seorang Raja dan seorang Ratu.`;
+        $('hello').innerHTML = `Hai <b>${esc(out.panggilan || out.nama)}</b>! Pilih <b>2 Raja</b> dan <b>2 Ratu</b>.`;
+        pick.raja = []; pick.ratu = [];
         renderList('raja'); renderList('ratu');
         show('p-vote');
       } else if (out.closed) { show('p-load'); loadStatus(); }
@@ -375,27 +395,46 @@
   function renderList(kind) {
     const q = norm($('q-' + kind).value);
     const words = q ? q.split(' ') : [];
+    const sel = pick[kind], full = sel.length >= need(kind);
     const list = cands[kind].filter(c => words.every(w => norm(c.n + ' ' + (c.p || '')).includes(w)));
+    $('l-' + kind).setAttribute('aria-multiselectable', 'true');
     $('l-' + kind).innerHTML = list.length
-      ? list.map(c => `<button type="button" class="name-opt${pick[kind] === c.n ? ' sel' : ''}" role="option" aria-selected="${pick[kind] === c.n}" data-n="${esc(c.n)}">
-            <span>${esc(c.n)}${c.p ? `<small>“${esc(c.p)}”</small>` : ''}</span><span class="tick"></span></button>`).join('')
+      ? list.map(c => { const on = sel.includes(c.n);
+          return `<button type="button" class="name-opt${on ? ' sel' : ''}${full && !on ? ' locked' : ''}" role="option" aria-selected="${on}" data-n="${esc(c.n)}">
+            <span>${esc(c.n)}${c.p ? `<small>“${esc(c.p)}”</small>` : ''}</span><span class="tick"></span></button>`; }).join('')
       : `<div class="name-empty">${cands[kind].length ? 'Tiada calon sepadan dengan carian.' : 'Tiada calon untuk kategori ini. Sila maklumkan urusetia.'}</div>`;
+    $('k-' + kind).innerHTML = sel.map((n, i) => `<span class="chip"><span>${i + 1}. ${esc(n)}</span><button type="button" data-rm="${esc(n)}" aria-label="Buang ${esc(n)}">×</button></span>`).join('');
+    const cnt = $('n-' + kind);
+    cnt.textContent = `${sel.length}/${need(kind)}`;
+    cnt.classList.toggle('full', full && sel.length > 0);
+    $('e-' + kind).textContent = `Sila pilih ${need(kind)} ${label(kind)}.`;
   }
+  function bump(kind) { const c = $('n-' + kind); c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); }
   ['raja', 'ratu'].forEach(kind => {
     $('q-' + kind).addEventListener('input', () => renderList(kind));
     $('l-' + kind).addEventListener('click', e => {
       const b = e.target.closest('.name-opt'); if (!b) return;
-      pick[kind] = b.dataset.n;
-      $('f-' + kind).classList.remove('invalid');
+      const n = b.dataset.n, sel = pick[kind], i = sel.indexOf(n);
+      if (i >= 0) sel.splice(i, 1);
+      else if (sel.length < need(kind)) sel.push(n);
+      else { bump(kind); return; }   // sudah cukup 2: buang satu dahulu
+      if (sel.length >= need(kind)) $('f-' + kind).classList.remove('invalid');
+      renderList(kind);
+    });
+    $('k-' + kind).addEventListener('click', e => {
+      const b = e.target.closest('[data-rm]'); if (!b) return;
+      pick[kind] = pick[kind].filter(n => n !== b.dataset.rm);
       renderList(kind);
     });
   });
   $('p-vote').addEventListener('submit', e => {
     e.preventDefault();
-    $('f-raja').classList.toggle('invalid', !pick.raja);
-    $('f-ratu').classList.toggle('invalid', !pick.ratu);
-    if (!pick.raja || !pick.ratu) { (pick.raja ? $('f-ratu') : $('f-raja')).scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
-    $('c-raja').textContent = pick.raja; $('c-ratu').textContent = pick.ratu;
+    const okR = pick.raja.length === need('raja') && need('raja') > 0;
+    const okQ = pick.ratu.length === need('ratu') && need('ratu') > 0;
+    $('f-raja').classList.toggle('invalid', !okR);
+    $('f-ratu').classList.toggle('invalid', !okQ);
+    if (!okR || !okQ) { (okR ? $('f-ratu') : $('f-raja')).scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    fillList('c-raja', pick.raja); fillList('c-ratu', pick.ratu);
     alertBox('send-alert');
     show('p-confirm');
   });
@@ -405,10 +444,12 @@
   $('send').addEventListener('click', async () => {
     busy('send', 'send-txt', true, 'Menghantar…');
     try {
-      const out = await call({ action: 'vote', pin, raja: pick.raja, ratu: pick.ratu });
+      const out = await call({ action: 'vote', pin, raja: pick.raja.slice(), ratu: pick.ratu.slice() });
       if (out.success) {
         $('d-greet').textContent = `Terima kasih, ${voter.panggilan || voter.nama}!`;
-        $('d-raja').textContent = out.raja; $('d-ratu').textContent = out.ratu;
+        const arr = v => Array.isArray(v) ? v : [v].filter(Boolean);
+        fillList('d-raja', arr(out.raja).length ? arr(out.raja) : pick.raja);
+        fillList('d-ratu', arr(out.ratu).length ? arr(out.ratu) : pick.ratu);
         pin = '';
         show('p-done');
       } else if (out.closed) {
